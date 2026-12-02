@@ -115,7 +115,7 @@ const I18N = {
     },
     connectedVia: "Terhubung via {t}",
     followersCount: "{n} pengikut",
-    privateBanner: "🔒 @{u} bersifat Private. Daftar followers/following-nya tidak dapat diakses sehingga irisan penuh tidak bisa dihitung.",
+    privateBanner: "@{u} bersifat Private. Daftar followers/following-nya tidak dapat diakses sehingga irisan penuh tidak bisa dihitung.",
     notFound: "@{u} tidak ditemukan.",
     failed: "@{u} gagal ditarik. {r}",
     truncated: "Data dibatasi hingga {n} akun teratas untuk {t}. Hasil irisan bisa belum lengkap.",
@@ -139,6 +139,24 @@ const I18N = {
     sbNoLoginSub: "Login dulu di tab Instagram, lalu cek ulang.",
     sbOkTitle: "Terhubung ke Instagram",
     sbGuide: "Lihat Cara Pasang",
+    sbBm: "Pakai Tanpa Ekstensi (Bookmark)",
+    bmTitle: "Tanpa Ekstensi (Bookmark)",
+    bmSub: "Tanpa ekstensi. Bisa di Chrome Android dan Safari iPhone.",
+    bmB1: "Pasang Bookmark",
+    bmS1: "Salin kode bookmark. Di laptop, seret tombol MUTU∩L ke bookmark bar.",
+    bmCopy: "Salin Kode",
+    bmCopied: "Kode tersalin",
+    bmDragHint: "Di HP: buat bookmark apa saja, lalu edit. Nama: mutul. URL: tempel kode tadi.",
+    bmS2: "Pastikan kamu sudah login Instagram di browser yang sama.",
+    bmB2: "Cara Pakai",
+    bmU1: "Isi 2 sampai 5 akun dan pilih mode di halaman ini, lalu ketuk:",
+    bmOpenIg: "Buka Instagram & Tarik Data",
+    bmU2: "Di tab Instagram, ketik mutul di kolom alamat, lalu ketuk bookmark-nya. Data ditarik otomatis.",
+    bmU3: "Hasil muncul sendiri di tab ini. Kalau tidak, ketuk Salin data di Instagram, lalu:",
+    bmPaste: "Tempel Data",
+    bmPastePrompt: "Tempel data dari Instagram di sini:",
+    bmPasteBad: "Data tidak dikenali. Salin ulang dari tab Instagram.",
+    bmNote: "Jeda aman dan batas 2.500 akun tetap berlaku. Satu tarikan memakai satu kuota.",
     guideOpen: "Buka panduan",
     guideSub: "Siap dalam 3 menit. Persiapan cukup sekali.",
     guideB1: "Persiapan Awal",
@@ -165,7 +183,7 @@ const I18N = {
     guideTitle: "Pasang Ekstensi",
     guideDownload: "Unduh Ekstensi (.zip)",
     guideClose: "Tutup",
-    guideNote: "Hanya untuk Chrome / Edge / Brave (Chromium) di komputer.",
+    guideNote: "Ekstensi hanya untuk Chrome / Edge / Brave di laptop. Di HP, pakai tanpa ekstensi (bookmark).",
     tosTitle: "Sebelum Mulai",
     tosSub: "Tiga hal singkat yang perlu kamu tahu.",
     tos1t: "Alat Bantu Pihak Ketiga",
@@ -302,7 +320,7 @@ const I18N = {
     },
     connectedVia: "Connected via {t}",
     followersCount: "{n} followers",
-    privateBanner: "🔒 @{u} is Private. Their followers/following list cannot be accessed, so a full intersection cannot be calculated.",
+    privateBanner: "@{u} is Private. Their followers/following list cannot be accessed, so a full intersection cannot be calculated.",
     notFound: "@{u} was not found.",
     failed: "Could not fetch @{u}. {r}",
     truncated: "Data was capped at the top {n} accounts for {t}. The intersection may be incomplete.",
@@ -326,6 +344,24 @@ const I18N = {
     sbNoLoginSub: "Log in in an Instagram tab, then check again.",
     sbOkTitle: "Connected to Instagram",
     sbGuide: "See How to Install",
+    sbBm: "Use Without Extension (Bookmark)",
+    bmTitle: "Without Extension (Bookmark)",
+    bmSub: "No extension. Works in Chrome on Android and Safari on iPhone.",
+    bmB1: "Add the Bookmark",
+    bmS1: "Copy the bookmark code. On a laptop, drag the MUTU∩L button to the bookmarks bar.",
+    bmCopy: "Copy Code",
+    bmCopied: "Code copied",
+    bmDragHint: "On a phone: bookmark any page, then edit it. Name: mutul. URL: paste the code.",
+    bmS2: "Make sure you are logged in to Instagram in the same browser.",
+    bmB2: "How to Use",
+    bmU1: "Enter 2 to 5 accounts and pick a mode on this page, then tap:",
+    bmOpenIg: "Open Instagram & Fetch",
+    bmU2: "In the Instagram tab, type mutul in the address bar, then tap the bookmark. Data is fetched automatically.",
+    bmU3: "Results appear in this tab on their own. If not, tap Copy data on Instagram, then:",
+    bmPaste: "Paste Data",
+    bmPastePrompt: "Paste the data from Instagram here:",
+    bmPasteBad: "Data not recognised. Copy it again from the Instagram tab.",
+    bmNote: "Safe delays and the 2,500 limit still apply. One fetch uses one quota.",
     guideOpen: "Open guide",
     guideSub: "Ready in 3 minutes. Setup is one time only.",
     guideB1: "First-Time Setup",
@@ -352,7 +388,7 @@ const I18N = {
     guideTitle: "Install the Extension",
     guideDownload: "Download Extension (.zip)",
     guideClose: "Close",
-    guideNote: "Chrome / Edge / Brave (Chromium) on desktop only.",
+    guideNote: "The extension works in Chrome / Edge / Brave on laptops only. On a phone, use it without the extension (bookmark).",
     tosTitle: "Before You Start",
     tosSub: "Three short things you should know.",
     tos1t: "Third-Party Helper",
@@ -430,6 +466,8 @@ const state = {
   forceRefresh: false,
   maxAmount: DEFAULT_LIMIT,
   bridge: "checking", // checking | noext | nologin | ok
+  importFailed: {}, // {username: code} dari impor bookmarklet terakhir
+  importRun: false,
   customRule: "two_way",
   perAccount: false,
   customRules: {}, // {username: rule}
@@ -480,7 +518,13 @@ function joinNames(arr) {
 
 const CHEVRON_SVG = '<svg class="w-3 h-3 shrink-0 t2" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 4.5 6 2l2.5 2.5M3.5 7.5 6 10l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHECK_SVG = '<svg class="w-3.5 h-3.5" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3 5.8 10 11 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const LOCK = "🔒";
+// Ikon gembok monokrom (ikut warna teks), pengganti emoji
+const LOCK_SVG = '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function lockIcon(cls = "") {
+  const s = el("span", `inline-flex shrink-0 ${cls}`);
+  s.innerHTML = LOCK_SVG;
+  return s;
+}
 
 // =====================================================================
 // Tema
@@ -825,12 +869,159 @@ function renderBanner() {
   $("sbSub").textContent = sub ? t(sub) : "";
   $("sbSub").classList.toggle("hidden", !sub);
   $("sbGuideBtn").classList.toggle("hidden", s === "checking");
+  $("sbBmRow").classList.toggle("hidden", s !== "noext");
   $("sbIgBtn").classList.toggle("hidden", s !== "nologin");
   $("sbRecheckBtn").classList.toggle("hidden", s === "checking");
   $("sbSpin").classList.toggle("hidden", s !== "checking");
   $("sbWarn").classList.toggle("hidden", s === "checking");
 }
 $("sbGuideBtn").addEventListener("click", openGuide);
+
+// ---------- Mode HP: bookmarklet ----------
+// Bookmarklet berjalan di tab instagram.com, menarik data dengan sesi login pengguna,
+// lalu mengirimnya ke sini lewat postMessage (atau clipboard sebagai cadangan).
+const IG_ORIGIN = "https://www.instagram.com";
+const USER_RE = /^[a-z0-9._]{1,30}$/;
+
+function openBm() {
+  closeDropdown(false);
+  closeSettings();
+  closeModal("guideModal");
+  $("bmOpenErr").classList.add("hidden");
+  $("bmPasteMsg").classList.add("hidden");
+  openModal("bmModal");
+  $("bmX").focus();
+}
+["bmX", "bmClose"].forEach((id) => $(id).addEventListener("click", () => closeModal("bmModal")));
+$("bmModal").inert = true;
+$("bmModal").querySelector(".modal-backdrop").addEventListener("click", () => closeModal("bmModal"));
+$("bmModal").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeModal("bmModal"); }
+});
+$("sbBmBtn").addEventListener("click", openBm);
+$("guideBmBtn").addEventListener("click", openBm);
+
+const BM_URL = self.MUTUL_BOOKMARKLET || "";
+$("bmDrag").setAttribute("href", BM_URL);
+$("bmDrag").addEventListener("click", (e) => e.preventDefault()); // hanya untuk diseret ke bookmark bar
+
+let bmCopyTimer;
+$("bmCopy").addEventListener("click", async () => {
+  const ok = await copyText(BM_URL);
+  $("bmCopyLabel").textContent = ok ? t("bmCopied") : t("copyFail");
+  clearTimeout(bmCopyTimer);
+  bmCopyTimer = setTimeout(() => { $("bmCopyLabel").textContent = t("bmCopy"); }, 2200);
+});
+
+function b64url(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+// Buka tab Instagram dengan "job" (akun, jenis daftar, batas). Tab ini jadi opener-nya.
+$("bmOpenIg").addEventListener("click", () => {
+  if (chipInput.value.trim()) { addAccounts(chipInput.value); chipInput.value = ""; }
+  const names = [...new Set(state.accounts)];
+  const err = $("bmOpenErr");
+  if (names.length < MIN_ACC) {
+    err.textContent = t("errNeed2");
+    err.classList.remove("hidden");
+    return;
+  }
+  if (bridge.quota.get().remaining <= 0) {
+    err.textContent = t("errQuota");
+    err.classList.remove("hidden");
+    return;
+  }
+  err.classList.add("hidden");
+  const need = MutualMatcher.REQUIRED[state.mode];
+  const job = { v: 1, u: names, k: need.length === 2 ? "both" : need[0], m: effectiveLimit(), mode: state.mode, o: location.origin, auto: true };
+  const code = b64url(job);
+  window.open(`${IG_ORIGIN}/#mutul=${code}`, "mutul:" + code);
+});
+
+function cleanImportUser(u) {
+  if (!u || typeof u !== "object") return null;
+  const pk = String(u.pk || "");
+  const username = String(u.username || "").toLowerCase();
+  if (!/^\d{1,25}$/.test(pk) || !USER_RE.test(username)) return null;
+  const pic = typeof u.profile_pic_url === "string" && /^https:\/\//.test(u.profile_pic_url) ? u.profile_pic_url.slice(0, 1000) : "";
+  return { pk, username, full_name: String(u.full_name || "").slice(0, 150), profile_pic_url: pic, is_verified: u.is_verified === true, follower_count: null };
+}
+
+const IMPORT_ERR = { PRIVATE_ACCOUNT: "private", NOT_FOUND: "not_found", RATE_LIMITED: "rate_limited", CHECKPOINT: "checkpoint", NOT_LOGGED_IN: "not_logged_in" };
+
+/** Terima data dari bookmarklet: validasi, simpan ke cache, lalu hitung irisan. */
+async function importPayload(p) {
+  if (!p || p.type !== "MUTUL_IMPORT" || p.v !== 1 || !Array.isArray(p.names) || !p.accounts) return false;
+  if (state.loading) return false;
+  const names = p.names.map((s) => String(s).toLowerCase()).filter((s) => USER_RE.test(s)).slice(0, MAX_ACC);
+  if (names.length < MIN_ACC) return false;
+  const kinds = (Array.isArray(p.kinds) ? p.kinds : []).filter((k) => k === "following" || k === "followers");
+  if (!kinds.length) return false;
+  const limit = clampLimit(p.maxAmount);
+
+  const failedMap = {};
+  for (const u of names) {
+    const a = p.accounts[u];
+    if (!a || typeof a !== "object") { failedMap[u] = "error"; continue; }
+    if (a.error) { failedMap[u] = IMPORT_ERR[a.error] || "error"; continue; }
+    const trunc = Array.isArray(a.truncated) ? a.truncated : [];
+    for (const k of kinds) {
+      const list = Array.isArray(a[k]) ? a[k].slice(0, LIMIT_MAX) : [];
+      const users = list.map(cleanImportUser).filter(Boolean);
+      await bridge.cache.set(u, k, users, trunc.includes(k), limit);
+    }
+  }
+
+  // mode: pakai mode dari job bila datanya cukup, kalau tidak pilih yang cocok
+  const fits = (m) => MutualMatcher.REQUIRED[m].every((k) => kinds.includes(k));
+  let mode = MODE_IDS.includes(p.mode) && fits(p.mode) ? p.mode : state.mode;
+  if (!fits(mode)) mode = kinds.length === 2 ? "true_mutual" : kinds[0] === "followers" ? "same_followers" : "same_following";
+
+  closeModal("bmModal");
+  closeModal("guideModal");
+  state.accounts = names;
+  state.maxAmount = limit;
+  saveLimit();
+  syncLimit();
+  state.importFailed = failedMap;
+  renderChips();
+  setMode(mode);
+  bridge.quota.consume(); // satu pencarian HP = satu kuota
+  renderQuota();
+  state.importRun = true;
+  await run();
+  state.importFailed = {};
+  return true;
+}
+
+window.addEventListener("message", (ev) => {
+  if (ev.origin !== IG_ORIGIN) return;
+  importPayload(ev.data);
+});
+
+// Dibuka oleh bookmarklet tanpa opener: beri tahu bahwa halaman siap menerima data
+if (/^#import\b/.test(location.hash) && window.opener) {
+  try { window.opener.postMessage({ type: "MUTUL_READY" }, IG_ORIGIN); } catch {}
+  history.replaceState(null, "", location.pathname + location.search);
+}
+
+// Cadangan: tempel data yang disalin bookmarklet
+$("bmPaste").addEventListener("click", async () => {
+  const msg = $("bmPasteMsg");
+  const show = (text, bad) => { msg.textContent = text; msg.style.color = bad ? "var(--red)" : ""; msg.classList.remove("hidden"); };
+  let text = "";
+  try { text = await navigator.clipboard.readText(); } catch {}
+  if (!text) text = window.prompt(t("bmPastePrompt")) || "";
+  text = text.trim();
+  if (!text.startsWith("MUTUL1:")) return show(t("bmPasteBad"), true);
+  let data = null;
+  try { data = JSON.parse(text.slice(7)); } catch {}
+  if (!(await importPayload(data))) show(t("bmPasteBad"), true);
+});
 $("sbRecheckBtn").addEventListener("click", checkBridge);
 window.addEventListener("focus", () => { if (state.bridge !== "ok" && !state.loading && tosAccepted()) checkBridge(); });
 
@@ -915,7 +1106,7 @@ function renderChips() {
     const priv = state.privateAccounts.has(u);
     const chip = el("span", `chip ${priv ? "private" : ""} inline-flex items-center gap-1 h-8 pl-3 pr-1 rounded-full text-[14px] fade-in max-w-full`);
     if (priv) {
-      const lock = el("span", "text-[12px] -ml-0.5", LOCK);
+      const lock = lockIcon("-ml-0.5 t2");
       lock.setAttribute("role", "img");
       lock.setAttribute("aria-label", t("privateChip"));
       chip.title = t("privateChip");
@@ -924,7 +1115,7 @@ function renderChips() {
     chip.append(el("span", "truncate", "@" + u));
     const x = el("button", "w-6 h-6 rounded-full flex items-center justify-center text-[13px] leading-none shrink-0");
     x.type = "button";
-    x.textContent = "✕";
+    x.innerHTML = '<svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
     x.setAttribute("aria-label", t("removeAria", { u }));
     x.addEventListener("click", (e) => { e.stopPropagation(); removeAccount(i); });
     chip.append(x);
@@ -1062,7 +1253,8 @@ function renderPerAccount() {
     const row = el("div", "row flex items-center justify-between gap-3 px-4 min-h-[48px] py-2");
     const name = el("div", "min-w-0 flex-1 flex items-center gap-2");
     name.append(el("span", "text-[12px] t2 w-4 shrink-0", String.fromCharCode(65 + i)));
-    name.append(el("span", "truncate text-[14px]", (state.privateAccounts.has(u) ? LOCK + " " : "") + "@" + u));
+    if (state.privateAccounts.has(u)) name.append(lockIcon("t2"));
+    name.append(el("span", "truncate text-[14px]", "@" + u));
     const slot = el("div", "w-[52%] max-w-[220px] min-w-0 shrink-0");
     slot.append(createDropdown({
       size: "sm",
@@ -1280,8 +1472,9 @@ function renderVenn() {
   const a = list[0];
   const b = list[1];
   const extra = list.length - 2;
-  const lockA = a && state.privateAccounts.has(a) ? LOCK + " " : "";
-  const lockB = b && state.privateAccounts.has(b) ? LOCK + " " : "";
+  // di dalam SVG cukup tanda teks; ikon gembok ada di chip
+  const lockA = "";
+  const lockB = "";
   $("vennAText").textContent = a ? initials(a) : "A";
   $("vennBText").textContent = b ? initials(b) : "B";
   $("vennAText").classList.toggle("filled", !!a);
@@ -1368,7 +1561,8 @@ function isPrivateFail(f) {
 
 function note(text, tone) {
   const box = el("div", `note-${tone} flex items-start gap-2.5 rounded-xl px-4 py-3 text-[13px] leading-relaxed`);
-  if (tone !== "lock") box.append(el("span", `dot-${tone} mt-[7px] w-1.5 h-1.5 rounded-full shrink-0`));
+  if (tone === "lock") box.append(lockIcon("mt-[4px] t2"));
+  else box.append(el("span", `dot-${tone} mt-[7px] w-1.5 h-1.5 rounded-full shrink-0`));
   box.append(el("span", "", text));
   return box;
 }
@@ -1610,22 +1804,32 @@ async function run() {
 
   closeSettings();
 
-  // 1) ekstensi terpasang & sudah login?
-  const status = await checkBridge();
-  if (status !== "ok") return showFormError({ key: status === "noext" ? "errNoExt" : "errNoLogin" });
-
-  // 2) rencana: apa yang sudah ada di cache (6 jam), apa yang harus ditarik
+  // 1) rencana: apa yang sudah ada di cache (6 jam / hasil impor HP), apa yang harus ditarik
   const limit = effectiveLimit();
   const needed = MutualMatcher.REQUIRED[state.mode];
   const plan = {};
+  const fromImport = state.importRun;
+  state.importRun = false;
   for (const u of names) {
-    plan[u] = { cached: {}, todo: [] };
+    plan[u] = { cached: {}, todo: [], failCode: null };
     for (const kind of needed) {
-      const hit = state.forceRefresh ? null : await bridge.cache.get(u, kind, limit);
+      const hit = state.forceRefresh && !fromImport ? null : await bridge.cache.get(u, kind, limit);
       if (hit) plan[u].cached[kind] = hit; else plan[u].todo.push(kind);
+    }
+    // akun yang gagal ditarik bookmarklet: jangan ditarik ulang
+    if (plan[u].todo.length && state.importFailed[u]) {
+      plan[u].failCode = state.importFailed[u];
+      plan[u].todo = [];
     }
   }
   const needsLive = names.some((u) => plan[u].todo.length);
+
+  // 2) penarikan live butuh ekstensi; tanpa ekstensi -> tawarkan Mode HP (bookmarklet)
+  if (needsLive) {
+    const status = await checkBridge();
+    if (status === "noext") { openBm(); return; }
+    if (status !== "ok") return showFormError({ key: "errNoLogin" });
+  }
 
   // 3) kuota harian hanya terpakai jika ada penarikan live
   if (needsLive && bridge.quota.get().remaining <= 0) {
@@ -1678,7 +1882,10 @@ async function run() {
       });
 
       let ok = true;
-      if (p.todo.length) {
+      if (p.failCode) {
+        ok = false;
+        failed.push({ username: u, code: p.failCode });
+      } else if (p.todo.length) {
         const first = p.todo[0];
         const b0 = (base0 + needed.indexOf(first)) * span;
         handleProgress({ type: "progress", pct: b0, ceil: b0 + span - 0.5, stage: "start", what: whatOf(first), ...common });
@@ -1710,7 +1917,7 @@ async function run() {
 
       if (ok) {
         data[u] = rels;
-        cacheStatus[u] = p.todo.length ? "live" : "cache";
+        cacheStatus[u] = p.todo.length || fromImport ? "live" : "cache";
       }
       handleProgress({
         type: "progress", pct: end, ceil: end, stage: "done",

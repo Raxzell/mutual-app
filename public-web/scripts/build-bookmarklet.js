@@ -1,0 +1,16 @@
+// Bangun bookmarklet/src.js -> bookmarklet.js (berisi URL "javascript:..." siap pakai).
+// Jalankan: npm run build:bm   (ikut otomatis di npm run build)
+const fs = require("fs");
+const path = require("path");
+const { minify } = require("terser");
+
+(async () => {
+  const root = path.resolve(__dirname, "..");
+  const src = fs.readFileSync(path.join(root, "bookmarklet", "src.js"), "utf8");
+  const out = await minify(src, { compress: { passes: 2 }, mangle: true, format: { comments: false } });
+  const url = "javascript:" + encodeURIComponent(out.code);
+  const file = "// File hasil build. Jangan diedit; ubah bookmarklet/src.js lalu npm run build.\n"
+    + "self.MUTUL_BOOKMARKLET = " + JSON.stringify(url) + ";\n";
+  fs.writeFileSync(path.join(root, "bookmarklet.js"), file);
+  console.log(`bookmarklet.js: ${out.code.length} chars code, ${url.length} chars URL`);
+})();

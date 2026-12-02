@@ -268,9 +268,18 @@
         <div id="sbSub" class="text-[12.5px] t2"></div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button id="sbGuideBtn" type="button" class="pill-btn primary h-8 px-4 rounded-full text-[13px] font-medium" data-i18n="sbGuide"></button>
-        <a id="sbIgBtn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="pill-btn primary h-8 px-4 rounded-full text-[13px] font-medium flex items-center" data-i18n="sbOpenIg"></a>
-        <button id="sbRecheckBtn" type="button" class="pill-btn h-8 px-4 rounded-full text-[13px] font-medium" data-i18n="sbRecheck"></button>
+        <button id="sbGuideBtn" type="button" class="pill-btn primary h-8 min-w-[128px] px-4 rounded-full text-[13px] font-medium inline-flex items-center justify-center" data-i18n="sbGuide"></button>
+        <a id="sbIgBtn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="pill-btn primary h-8 min-w-[128px] px-4 rounded-full text-[13px] font-medium inline-flex items-center justify-center" data-i18n="sbOpenIg"></a>
+        <button id="sbRecheckBtn" type="button" class="pill-btn h-8 min-w-[128px] px-4 rounded-full text-[13px] font-medium inline-flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.6"/><path d="M20 3v5.6h-5.6"/></svg>
+          <span data-i18n="sbRecheck"></span>
+        </button>
+      </div>
+      <div id="sbBmRow" class="basis-full pt-2.5 -mb-0.5" style="box-shadow: inset 0 1px 0 var(--sep)">
+        <button id="sbBmBtn" type="button" class="link-btn inline-flex items-center gap-1 text-[13px] font-medium hover:underline underline-offset-2">
+          <span data-i18n="sbBm"></span>
+          <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -374,6 +383,76 @@
     </div>
   </div>
 
+  <!-- Mode HP (bookmarklet) -->
+  <div id="bmModal" class="modal-wrap fixed inset-0 z-[60] flex items-center justify-center p-5" aria-hidden="true">
+    <div class="modal-backdrop absolute inset-0"></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="bmTitle"
+      class="modal-card relative w-[500px] max-w-full max-h-[calc(100vh-40px)] overflow-y-auto rounded-3xl p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="bmTitle" class="text-[24px] font-semibold tight" data-i18n="bmTitle"></h2>
+          <p class="mt-1 text-[14px] t2" data-i18n="bmSub"></p>
+        </div>
+        <button id="bmX" type="button" class="icon-btn w-8 h-8 rounded-full flex items-center justify-center shrink-0 -mr-1 -mt-1" data-i18n-aria="guideClose">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <section class="mt-6">
+        <div class="flex items-baseline justify-between gap-3 px-1">
+          <h3 class="text-[13px] font-semibold t2 uppercase tracking-[0.04em]" data-i18n="bmB1"></h3>
+          <span class="text-[12px] t2" data-i18n="guideB1Tag"></span>
+        </div>
+        <ol class="mt-2 group-box rounded-2xl overflow-hidden">
+          <li class="row flex gap-3 px-4 py-3.5">
+            <span class="tos-num w-6 h-6 rounded-full text-[12px] font-semibold flex items-center justify-center shrink-0">1</span>
+            <div class="min-w-0 flex-1 text-[14px] leading-relaxed">
+              <div data-i18n="bmS1"></div>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <button id="bmCopy" type="button" class="pill-btn primary h-8 px-4 rounded-full text-[13px] font-medium"><span id="bmCopyLabel" data-i18n="bmCopy"></span></button>
+                <a id="bmDrag" href="#" class="pill-btn h-8 px-4 rounded-full text-[13px] font-medium inline-flex items-center" title="MUTU∩L">MUTU∩L</a>
+              </div>
+              <div class="mt-1.5 text-[12px] t2" data-i18n="bmDragHint"></div>
+            </div>
+          </li>
+          <li class="row flex gap-3 px-4 py-3.5">
+            <span class="tos-num w-6 h-6 rounded-full text-[12px] font-semibold flex items-center justify-center shrink-0">2</span>
+            <div class="min-w-0 flex-1 text-[14px] leading-relaxed" data-i18n="bmS2"></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="mt-5">
+        <h3 class="px-1 text-[13px] font-semibold t2 uppercase tracking-[0.04em]" data-i18n="bmB2"></h3>
+        <ol class="mt-2 group-box rounded-2xl overflow-hidden">
+          <li class="row flex gap-3 px-4 py-3.5">
+            <span class="tos-num w-6 h-6 rounded-full text-[12px] font-semibold flex items-center justify-center shrink-0">1</span>
+            <div class="min-w-0 flex-1 text-[14px] leading-relaxed">
+              <div data-i18n="bmU1"></div>
+              <button id="bmOpenIg" type="button" class="pill-btn primary mt-2.5 h-8 px-4 rounded-full text-[13px] font-medium" data-i18n="bmOpenIg"></button>
+              <div id="bmOpenErr" class="hidden mt-1.5 text-[12px]" style="color:var(--red)"></div>
+            </div>
+          </li>
+          <li class="row flex gap-3 px-4 py-3.5">
+            <span class="tos-num w-6 h-6 rounded-full text-[12px] font-semibold flex items-center justify-center shrink-0">2</span>
+            <div class="min-w-0 flex-1 text-[14px] leading-relaxed" data-i18n="bmU2"></div>
+          </li>
+          <li class="row flex gap-3 px-4 py-3.5">
+            <span class="tos-num w-6 h-6 rounded-full text-[12px] font-semibold flex items-center justify-center shrink-0">3</span>
+            <div class="min-w-0 flex-1 text-[14px] leading-relaxed">
+              <div data-i18n="bmU3"></div>
+              <button id="bmPaste" type="button" class="pill-btn mt-2.5 h-8 px-4 rounded-full text-[13px] font-medium" data-i18n="bmPaste"></button>
+              <div id="bmPasteMsg" class="hidden mt-1.5 text-[12px]"></div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <p class="mt-5 px-1 text-[12.5px] t2 leading-relaxed" data-i18n="bmNote"></p>
+      <button id="bmClose" type="button" class="btn-gray mt-5 w-full h-11 rounded-full text-[15px] font-medium" data-i18n="guideClose"></button>
+    </div>
+  </div>
+
   <!-- Panduan pasang ekstensi -->
   <div id="guideModal" class="modal-wrap fixed inset-0 z-[60] flex items-center justify-center p-5" aria-hidden="true">
     <div class="modal-backdrop absolute inset-0"></div>
@@ -449,10 +528,14 @@
         <h3 class="text-[13px] font-semibold" data-i18n="guideTips"></h3>
         <ul class="mt-2 flex flex-col gap-1.5 text-[13px] t2 leading-relaxed">
           <li class="flex gap-2"><span aria-hidden="true">·</span><span data-i18n="guideT1"></span></li>
-          <li class="flex gap-2"><span aria-hidden="true">🔒</span><span data-i18n="guideT2"></span></li>
+          <li class="flex gap-2"><span aria-hidden="true">·</span><span data-i18n="guideT2"></span></li>
           <li class="flex gap-2"><span aria-hidden="true">·</span><span data-i18n="guideT3"></span></li>
           <li class="flex gap-2"><span aria-hidden="true">·</span><span data-i18n="guideNote"></span></li>
         </ul>
+        <button id="guideBmBtn" type="button" class="link-btn mt-3 inline-flex items-center gap-1 text-[13px] font-medium hover:underline underline-offset-2">
+          <span data-i18n="sbBm"></span>
+          <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+        </button>
       </section>
 
       <button id="guideClose" type="button" class="btn-gray mt-6 w-full h-11 rounded-full text-[15px] font-medium" data-i18n="guideClose"></button>
@@ -636,6 +719,7 @@
     <span>MUTU<span class="accent">∩</span>L</span>
   </footer>
 
+<script src="bookmarklet.js"></script>
 <script src="bridge.js"></script>
 <script src="matcher.js"></script>
 <script src="app.js"></script>

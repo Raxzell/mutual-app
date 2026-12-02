@@ -4,11 +4,13 @@
   "private": true,
   "description": "MUTU∩L public web app (static, client-side only)",
   "scripts": {
-    "build": "tailwindcss -c tailwind.config.js -i src/input.css -o styles.css --minify",
+    "build": "npm run build:bm && tailwindcss -c tailwind.config.js -i src/input.css -o styles.css --minify",
+    "build:bm": "node scripts/build-bookmarklet.js",
     "watch": "tailwindcss -c tailwind.config.js -i src/input.css -o styles.css --watch",
     "serve": "node scripts/serve.js"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "terser": "^5.36.0"
   }
 }
