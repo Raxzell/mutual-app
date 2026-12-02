@@ -143,15 +143,21 @@ const I18N = {
     bmTitle: "Tanpa Ekstensi (Bookmark)",
     bmSub: "Tanpa ekstensi. Bisa di Chrome Android dan Safari iPhone.",
     bmB1: "Pasang Bookmark",
-    bmS1: "Salin kode bookmark. Di laptop, seret tombol MUTU∩L ke bookmark bar.",
+    bmS1: "Pasang bookmark mutual.",
+    bmLaptop: "Laptop",
+    bmPhone: "HP",
+    bmLapHow: "Seret tombol di bawah ke bookmark bar.",
+    bmLapBar: "Bar tidak terlihat? Tekan Ctrl+Shift+B.",
+    bmPh1: "1. Ketuk Salin Kode di bawah.",
+    bmPh2: "2. Simpan halaman ini sebagai bookmark.",
+    bmPh3: "3. Edit bookmark itu. Nama: mutual. URL: tempel kodenya.",
     bmCopy: "Salin Kode",
     bmCopied: "Kode tersalin",
-    bmDragHint: "Di HP: buat bookmark apa saja, lalu edit. Nama: mutul. URL: tempel kode tadi.",
     bmS2: "Pastikan kamu sudah login Instagram di browser yang sama.",
     bmB2: "Cara Pakai",
     bmU1: "Isi 2 sampai 5 akun dan pilih mode di halaman ini, lalu ketuk:",
     bmOpenIg: "Buka Instagram & Tarik Data",
-    bmU2: "Di tab Instagram, ketik mutul di kolom alamat, lalu ketuk bookmark-nya. Data ditarik otomatis.",
+    bmU2: "Di tab Instagram, ketik mutual di kolom alamat, lalu ketuk bookmark-nya. Data ditarik otomatis.",
     bmU3: "Hasil muncul sendiri di tab ini. Kalau tidak, ketuk Salin data di Instagram, lalu:",
     bmPaste: "Tempel Data",
     bmPastePrompt: "Tempel data dari Instagram di sini:",
@@ -348,15 +354,21 @@ const I18N = {
     bmTitle: "Without Extension (Bookmark)",
     bmSub: "No extension. Works in Chrome on Android and Safari on iPhone.",
     bmB1: "Add the Bookmark",
-    bmS1: "Copy the bookmark code. On a laptop, drag the MUTU∩L button to the bookmarks bar.",
+    bmS1: "Add the mutual bookmark.",
+    bmLaptop: "Laptop",
+    bmPhone: "Phone",
+    bmLapHow: "Drag the button below to your bookmarks bar.",
+    bmLapBar: "Bar hidden? Press Ctrl+Shift+B.",
+    bmPh1: "1. Tap Copy Code below.",
+    bmPh2: "2. Bookmark this page.",
+    bmPh3: "3. Edit that bookmark. Name: mutual. URL: paste the code.",
     bmCopy: "Copy Code",
     bmCopied: "Code copied",
-    bmDragHint: "On a phone: bookmark any page, then edit it. Name: mutul. URL: paste the code.",
     bmS2: "Make sure you are logged in to Instagram in the same browser.",
     bmB2: "How to Use",
     bmU1: "Enter 2 to 5 accounts and pick a mode on this page, then tap:",
     bmOpenIg: "Open Instagram & Fetch",
-    bmU2: "In the Instagram tab, type mutul in the address bar, then tap the bookmark. Data is fetched automatically.",
+    bmU2: "In the Instagram tab, type mutual in the address bar, then tap the bookmark. Data is fetched automatically.",
     bmU3: "Results appear in this tab on their own. If not, tap Copy data on Instagram, then:",
     bmPaste: "Paste Data",
     bmPastePrompt: "Paste the data from Instagram here:",
@@ -900,6 +912,24 @@ $("bmModal").addEventListener("keydown", (e) => {
 });
 $("sbBmBtn").addEventListener("click", openBm);
 $("guideBmBtn").addEventListener("click", openBm);
+
+// Pilihan perangkat di langkah pasang bookmark (default: tebak dari layar sentuh)
+let bmDev = window.matchMedia("(pointer: coarse)").matches ? "phone" : "laptop";
+function renderBmDev() {
+  $("bmDevSeg").querySelectorAll("[data-dev]").forEach((b, i) => {
+    const on = b.dataset.dev === bmDev;
+    b.setAttribute("aria-checked", String(on));
+    b.tabIndex = on ? 0 : -1;
+    if (on) $("bmDevThumb").style.transform = `translateX(${i * 100}%)`;
+  });
+  $("bmDevLaptop").classList.toggle("hidden", bmDev !== "laptop");
+  $("bmDevPhone").classList.toggle("hidden", bmDev !== "phone");
+  $("bmCopyWrap").classList.toggle("hidden", bmDev !== "phone"); // laptop cukup seret
+}
+$("bmDevSeg").querySelectorAll("[data-dev]").forEach((b) => {
+  b.addEventListener("click", () => { bmDev = b.dataset.dev; renderBmDev(); });
+});
+renderBmDev();
 
 const BM_URL = self.MUTUL_BOOKMARKLET || "";
 $("bmDrag").setAttribute("href", BM_URL);
@@ -1760,7 +1790,7 @@ $("exportBtn").addEventListener("click", () => {
   const a = el("a");
   const names = (state.lastData && Object.keys(state.lastData.cache_status || {}).join("-")) || "mutual";
   a.href = URL.createObjectURL(blob);
-  a.download = `mutul-${names}-${state.mode}-${new Date().toISOString().slice(0, 10)}.csv`.slice(0, 120);
+  a.download = `mutual-${names}-${state.mode}-${new Date().toISOString().slice(0, 10)}.csv`.slice(0, 120);
   document.body.append(a);
   a.click();
   a.remove();
