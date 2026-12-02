@@ -17,12 +17,12 @@ async function refresh() {
 
   dot.className = "dot " + (loggedIn ? "on" : "off");
   if (loggedIn) {
-    main.textContent = "Terhubung ke Instagram";
-    sub.textContent = "Sesi aktif terdeteksi di browser ini";
+    main.textContent = "Connected to Instagram";
+    sub.textContent = "Active session found in this browser";
     link.style.display = "none";
   } else {
-    main.textContent = "Belum Login di Instagram.com";
-    sub.textContent = "Login dulu agar MUTU∩L bisa membaca data";
+    main.textContent = "Not logged in to instagram.com";
+    sub.textContent = "Log in so MUTU∩L can read the lists";
     link.style.display = "block";
   }
 }

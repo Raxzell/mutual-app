@@ -8,6 +8,8 @@ public-web/
 ├── app.js            UI logic, i18n, quota, ToS, CSV export
 ├── bridge.js         extension port, IndexedDB cache (6 h), daily quota
 ├── matcher.js        set operations (port of backend/matcher.py)
+├── bookmarklet/src.js  bookmark source (built into bookmarklet.js)
+├── bookmarklet.js    built bookmark (committed)
 ├── styles.css        built Tailwind (committed)
 ├── src/input.css     Tailwind entry
 ├── tailwind.config.js
@@ -64,6 +66,15 @@ The extension ID is fixed (`iaehimboknielekgjpdicobmdbkmbkph`, from the `key` in
 - Upload the zip in the developer dashboard. Keep the same `key`/ID by uploading the first package from this folder; the Store assigns its own ID, so after publishing update `EXTENSION_ID` in `app.js` and the manifest `externally_connectable` accordingly.
 - Required: the Privacy Policy URL (`https://mutual-byraxzell.vercel.app/privacy`), a clear single purpose, and justification for `cookies`, `scripting`, `tabs`.
 - Do not use "Instagram" or its logo in the extension name. Review can take days and extensions that read Instagram data may be rejected, so use Option A for beta.
+
+## Bookmark mode (no extension)
+
+For phones, or laptops without the extension. The bookmark runs inside the user's instagram.com tab, reads the lists with the same delays and cap, and sends them back to the page with `postMessage` (clipboard copy and paste as a fallback).
+
+- Source: `bookmarklet/src.js`. Edit this file only.
+- `npm run build` minifies it with terser into `bookmarklet.js` (`self.MUTUL_BOOKMARKLET`).
+- Allowed return origins are listed in `SITES` at the top of the source. Add your domain there if it changes.
+- Users name the bookmark `mutual`, then type `mutual` in the address bar of the Instagram tab to run it.
 
 ## Public-version guardrails
 
