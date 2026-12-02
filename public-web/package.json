@@ -1,0 +1,14 @@
+{
+  "name": "mutual-public-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MUTU∩L public web app (static, client-side only)",
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.js -i src/input.css -o styles.css --minify",
+    "watch": "tailwindcss -c tailwind.config.js -i src/input.css -o styles.css --watch",
+    "serve": "node scripts/serve.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

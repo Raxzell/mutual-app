@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root {
+    --bg: #1c1c1e; --card: #2c2c2e; --text: #f5f5f7; --dim: #86868b;
+    --line: rgba(255,255,255,.12); --green: #30d158; --accent: #0a84ff;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --dim: #86868b; --line: rgba(0,0,0,.08); --green: #34c759; --accent: #0071e3; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    width: 280px; margin: 0; padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
+  }
+  .brand { font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
+  .brand .cap { color: var(--accent); }
+  .tag { font-size: 10px; color: var(--dim); font-family: ui-monospace, "SF Mono", monospace; margin-top: 2px; }
+  .status {
+    margin-top: 14px; display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dim); flex: none; }
+  .dot.on { background: var(--green); }
+  .dot.off { background: #ff453a; }
+  .status-main { font-size: 13px; font-weight: 500; }
+  .status-sub { font-size: 11px; color: var(--dim); margin-top: 1px; }
+  button {
+    margin-top: 12px; width: 100%; height: 38px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 500; cursor: pointer;
+    font-family: inherit; transition: opacity .15s;
+  }
+  button:hover { opacity: .9; }
+  a.link { display: block; margin-top: 10px; text-align: center; font-size: 11px; color: var(--dim); text-decoration: none; }
+  a.link:hover { color: var(--text); }
+</style>
+</head>
+<body>
+  <div class="brand">MUTU<span class="cap">∩</span>L <span style="font-weight:400;color:var(--dim)">Bridge</span></div>
+  <div class="tag">v0.1 // LOCAL SESSION BRIDGE</div>
+
+  <div class="status">
+    <span id="dot" class="dot"></span>
+    <div>
+      <div id="statusMain" class="status-main">Memeriksa…</div>
+      <div id="statusSub" class="status-sub">instagram.com</div>
+    </div>
+  </div>
+
+  <button id="openBtn">Buka MUTU∩L</button>
+  <a id="igLink" class="link" href="#">Belum login? Buka Instagram →</a>
+
+<script src="config.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

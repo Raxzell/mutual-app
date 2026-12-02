@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · MUTU∩L</title>
+<meta name="robots" content="index,follow">
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root, [data-theme="dark"] { --canvas:#000; --card:#1C1C1E; --border:rgba(255,255,255,.12); --text:#F5F5F7; --text-2:#86868B; --accent:#0A84FF; color-scheme: dark; }
+  [data-theme="light"] { --canvas:#F5F5F7; --card:#fff; --border:rgba(0,0,0,.06); --text:#1D1D1F; --text-2:#86868B; --accent:#0071E3; color-scheme: light; }
+  html, body { background: var(--canvas); color: var(--text); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+  .t2 { color: var(--text-2); }
+  .accent { color: var(--accent); }
+  .tight { letter-spacing: -0.03em; }
+  html[lang="id"] .en { display: none; }
+  html[lang="en"] .id { display: none; }
+  .doc h2 { font-size: 19px; font-weight: 600; margin-top: 2rem; letter-spacing: -0.01em; }
+  .doc p, .doc li { font-size: 15px; line-height: 1.65; color: var(--text); }
+  .doc p, .doc ul { margin-top: .6rem; }
+  .doc ul { list-style: disc; padding-left: 1.25rem; }
+  .doc a { color: var(--accent); }
+  .doc code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; background: rgba(118,118,128,.18); padding: 1px 6px; border-radius: 6px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main class="max-w-[680px] mx-auto px-5 py-12 doc">
+  <a href="./" class="text-[14px] t2 hover:underline">← MUTU<span class="accent">∩</span>L</a>
+
+  <!-- ===================== Bahasa Indonesia ===================== -->
+  <div class="id">
+    <h1 class="mt-6 text-[36px] font-semibold tight leading-tight" style="margin-top:1.5rem">Kebijakan Privasi</h1>
+    <p class="t2" style="color:var(--text-2)">Terakhir diperbarui: 2 Desember 2026</p>
+
+    <h2>Ringkasnya</h2>
+    <p>MUTU∩L dan ekstensi MUTU∩L Bridge memproses semua data <strong>di browser kamu sendiri</strong>. Kami tidak punya server aplikasi, tidak punya database pengguna, dan tidak mengumpulkan data pribadimu.</p>
+
+    <h2>Data yang diproses</h2>
+    <ul>
+      <li>Username Instagram yang kamu ketik, serta daftar following/followers akun tersebut yang dapat kamu akses dengan sesi login Instagram milikmu.</li>
+      <li>Data ini dibaca oleh ekstensi di dalam tab instagram.com milikmu, lalu dikirim langsung ke halaman MUTU∩L di browser yang sama.</li>
+    </ul>
+
+    <h2>Yang disimpan di perangkatmu</h2>
+    <ul>
+      <li><code>localStorage</code>: tema, bahasa, riwayat pencarian (maks. 8), batas data, hitungan kuota harian, dan persetujuan syarat (<code>tos_accepted_v1</code>).</li>
+      <li><code>IndexedDB</code>: cache daftar following/followers selama 6 jam agar pengecekan ulang lebih cepat. Dihapus otomatis setelah kedaluwarsa, atau kapan saja lewat Pengaturan (⚙️) → Cache Lokal → Hapus.</li>
+      <li>Semua ini hanya ada di browsermu dan tidak pernah dikirim ke mana pun.</li>
+    </ul>
+
+    <h2>Yang tidak kami lakukan</h2>
+    <ul>
+      <li>Tidak meminta, membaca, atau menyimpan password Instagram. Ekstensi hanya memeriksa keberadaan cookie sesi untuk mengetahui apakah kamu sudah login, dan tidak pernah mengirim isi cookie atau token ke mana pun.</li>
+      <li>Tidak ada pelacakan, analitik, iklan, atau pihak ketiga. Halaman ini tidak memuat font atau skrip dari server lain.</li>
+      <li>Tidak menjual atau membagikan data.</li>
+    </ul>
+
+    <h2>Izin ekstensi</h2>
+    <ul>
+      <li><code>cookies</code>: memeriksa apakah kamu sudah login di instagram.com.</li>
+      <li><code>scripting</code> dan <code>tabs</code>: menjalankan permintaan baca di dalam tab instagram.com, serta membuka tab latar (dan menutupnya kembali) bila belum ada.</li>
+      <li>Akses ke <code>instagram.com</code>: membaca daftar following/followers. Hanya permintaan baca.</li>
+      <li>Ekstensi hanya menerima pesan dari domain MUTU∩L yang terdaftar.</li>
+    </ul>
+
+    <h2>Layanan pihak ketiga</h2>
+    <p>Permintaan ke Instagram dibuat dari browsermu dengan sesi loginmu, sehingga tunduk pada <a href="https://help.instagram.com/581066165581870" target="_blank" rel="noopener noreferrer">ketentuan dan kebijakan privasi Instagram</a>. MUTU∩L tidak berafiliasi dengan Instagram atau Meta. Hosting situs ini hanya menyajikan file statis dan dapat mencatat log akses standar (misalnya alamat IP) sesuai kebijakan penyedia hosting.</p>
+
+    <h2>Risiko</h2>
+    <p>Instagram dapat membatasi sementara atau menangguhkan akun yang melakukan permintaan berlebihan. Gunakan sesuai batas harian. Pengembang tidak bertanggung jawab atas pembatasan atau penangguhan akun.</p>
+
+    <h2>Kontrol</h2>
+    <p>Hapus data kapan saja lewat pengaturan browser (hapus data situs), atau lewat tombol Hapus di Pengaturan. Menghapus ekstensi menghentikan semua akses ke sesi Instagram-mu.</p>
+
+    <h2>Perubahan</h2>
+    <p>Jika kebijakan ini berubah, tanggal di atas diperbarui dan persetujuan syarat dapat diminta ulang.</p>
+  </div>
+
+  <!-- ===================== English ===================== -->
+  <div class="en">
+    <h1 class="mt-6 text-[36px] font-semibold tight leading-tight" style="margin-top:1.5rem">Privacy Policy</h1>
+    <p class="t2" style="color:var(--text-2)">Last updated: December 2, 2026</p>
+
+    <h2>In short</h2>
+    <p>MUTU∩L and the MUTU∩L Bridge extension process all data <strong>inside your own browser</strong>. We run no application server and no user database, and we do not collect your personal data.</p>
+
+    <h2>Data processed</h2>
+    <ul>
+      <li>The Instagram usernames you type, and those accounts' following/followers lists that your own Instagram login session can access.</li>
+      <li>The extension reads this data inside your own instagram.com tab and hands it straight to the MUTU∩L page in the same browser.</li>
+    </ul>
+
+    <h2>What is stored on your device</h2>
+    <ul>
+      <li><code>localStorage</code>: theme, language, search history (max 8), data limit, daily quota count, and terms acceptance (<code>tos_accepted_v1</code>).</li>
+      <li><code>IndexedDB</code>: a 6-hour cache of following/followers lists so re-checks are faster. It expires automatically, or you can clear it any time via Settings (⚙️) → Local Cache → Clear.</li>
+      <li>All of this stays in your browser and is never sent anywhere.</li>
+    </ul>
+
+    <h2>What we do not do</h2>
+    <ul>
+      <li>We never ask for, read, or store your Instagram password. The extension only checks that session cookies exist to know whether you are logged in, and never sends cookie values or tokens anywhere.</li>
+      <li>No tracking, analytics, ads, or third parties. This page loads no fonts or scripts from other servers.</li>
+      <li>We do not sell or share data.</li>
+    </ul>
+
+    <h2>Extension permissions</h2>
+    <ul>
+      <li><code>cookies</code>: check whether you are logged in to instagram.com.</li>
+      <li><code>scripting</code> and <code>tabs</code>: run read requests inside an instagram.com tab, and open a background tab (closing it afterwards) when none exists.</li>
+      <li>Access to <code>instagram.com</code>: read following/followers lists. Read-only requests.</li>
+      <li>The extension accepts messages only from the registered MUTU∩L domain.</li>
+    </ul>
+
+    <h2>Third-party services</h2>
+    <p>Requests to Instagram are made from your browser with your login session, so they are subject to <a href="https://help.instagram.com/581066165581870" target="_blank" rel="noopener noreferrer">Instagram's terms and privacy policy</a>. MUTU∩L is not affiliated with Instagram or Meta. The hosting provider only serves static files and may keep standard access logs (such as IP addresses) under its own policy.</p>
+
+    <h2>Risk</h2>
+    <p>Instagram may temporarily restrict or suspend accounts that make excessive requests. Stay within the daily limit. The developer is not responsible for restrictions or suspensions.</p>
+
+    <h2>Your controls</h2>
+    <p>Delete data any time via your browser's site-data settings, or the Clear button in Settings. Removing the extension ends all access to your Instagram session.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the date above is updated and acceptance of the terms may be requested again.</p>
+  </div>
+</main>
+</body>
+</html>

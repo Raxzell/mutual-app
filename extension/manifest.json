@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "MUTU\u2229L Bridge",
+  "version": "0.1.0",
+  "description": "Jembatan lokal MUTU\u2229L: membaca daftar following/followers Instagram lewat sesi login browser Anda sendiri. Tidak menyimpan atau mengirim data ke server mana pun.",
+  "minimum_chrome_version": "102",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt0XjVLxBD1B7UC5sKwDJLWYbWi9G+8ocnhKIDoB2AEoPb0yEKuRMWladKsbHrdB2NKMia8zR3QFGxjXQoB4Cm56Iq5kPULMrAN7eB3Tys11oUH9+Ftt+hdaJMkGLBORyM30Yw3m6lPq1Ql+4skUDhSFuJbf92wCiUpbAXKvOD8aOsZQbDb7kNkbzs6DwOrwLbAzUWsscETNz/tZv3/ELQfxgwjY7UJkl+8hdT9z8WVkbihRwbD7pNKwgjry0jF+w81Vdbibon71rDb+ywms2N9cQzzt34r8/H179y0eBUjEjAhvGoBucGY0MADTc7taOhvBuEEh5aG9bYIpQrCw9VwIDAQAB",
+  "permissions": ["cookies", "scripting", "tabs"],
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "https://i.instagram.com/*"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "https://mutual-byraxzell.vercel.app/*",
+      "http://localhost/*",
+      "http://127.0.0.1/*"
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MUTU\u2229L Bridge"
+  }
+}
