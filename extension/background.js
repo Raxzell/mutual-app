@@ -263,10 +263,13 @@ async function igAgent(a) {
         if (!res.ok) return [];
         const html = await res.text();
         // hanya pola yang pasti milik profil ini (bukan "user_id" = akun yang login)
-        const m = html.match(/"profilePage_(\d+)"/) || html.match(/"profile_id":"(\d+)"/);
+        const esc = a.username.replace(/\./g, "\\.");
+        const m = html.match(/"profilePage_(\d+)"/) || html.match(/"profile_id":"(\d+)"/)
+          || html.match(new RegExp('"(?:id|pk)":"(\\d+)"[^{}]{0,300}?"username":"' + esc + '"'))
+          || html.match(new RegExp('"username":"' + esc + '"[^{}]{0,300}?"(?:id|pk)":"(\\d+)"'));
         if (!m) return [];
-        // is_private di HTML bisa milik akun lain di halaman, jadi tidak dipakai
-        return [{ username: a.username, pk: m[1], is_private: false }];
+        // is_private di HTML bisa milik akun lain di halaman: tandai "tidak diketahui"
+        return [{ username: a.username, pk: m[1], is_private: null, fromHtml: true }];
       },
     ];
     let lastErr = null;
@@ -287,7 +290,7 @@ async function igAgent(a) {
     const hit = await findHit();
     if (!hit) { const e = new Error("nf"); e.code = "NOT_FOUND"; throw e; }
     let followed = false;
-    let priv = Boolean(hit.is_private);
+    let priv = hit.fromHtml ? null : Boolean(hit.is_private);
     try {
       const fs = await igGet(a.origin + "/api/v1/friendships/show/" + hit.pk + "/");
       followed = Boolean(fs && fs.following);
@@ -350,7 +353,7 @@ async function igAgent(a) {
   let privHint = false;
   try {
     const p = await profile();
-    privHint = p.is_private && !p.followed_by_viewer;
+    privHint = p.is_private !== false && !p.followed_by_viewer; // null = tidak diketahui
     // is_private dari cara cadangan bisa keliru, jadi jangan langsung ditolak.
     // Coba tarik dulu; hanya jika gagal DAN akun tampak private, lapor PRIVATE_ACCOUNT.
     const result = { counts: { followers: p.followers, following: p.following } };

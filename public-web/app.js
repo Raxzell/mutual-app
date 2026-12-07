@@ -157,7 +157,8 @@ const I18N = {
     bmB2: "Cara Pakai",
     bmU1: "Isi 2 sampai 5 akun dan pilih mode di halaman ini, lalu ketuk:",
     bmOpenIg: "Buka Instagram & Tarik Data",
-    bmU2: "Di tab Instagram, ketik mutual di kolom alamat, lalu ketuk bookmark-nya. Data ditarik otomatis.",
+    bmAndroid: "Username tersalin ({u}). Buka tab baru, KETIK www.instagram.com di kolom alamat (jangan lewat link, nanti terbuka di aplikasi). Jalankan bookmark, tempel username, lalu ketuk Mulai.",
+    bmU2: "Di tab Instagram, ketuk kolom alamat dan ketik mutual. Jangan tekan Enter. Ketuk saran berikon bintang (bookmark). Di iPhone: buka menu Bookmark, lalu ketuk mutual.",
     bmU3: "Hasil muncul sendiri di tab ini. Kalau tidak, ketuk Salin data di Instagram, lalu:",
     bmPaste: "Tempel Data",
     bmPastePrompt: "Tempel data dari Instagram di sini:",
@@ -368,7 +369,8 @@ const I18N = {
     bmB2: "How to Use",
     bmU1: "Enter 2 to 5 accounts and pick a mode on this page, then tap:",
     bmOpenIg: "Open Instagram & Fetch",
-    bmU2: "In the Instagram tab, type mutual in the address bar, then tap the bookmark. Data is fetched automatically.",
+    bmAndroid: "Usernames copied ({u}). Open a new tab and TYPE www.instagram.com in the address bar (a link would open the app). Run the bookmark, paste the usernames, then tap Start.",
+    bmU2: "In the Instagram tab, tap the address bar and type mutual. Do not press Enter. Tap the suggestion with the star (bookmark) icon. On iPhone: open the Bookmarks menu, then tap mutual.",
     bmU3: "Results appear in this tab on their own. If not, tap Copy data on Instagram, then:",
     bmPaste: "Paste Data",
     bmPastePrompt: "Paste the data from Instagram here:",
@@ -825,6 +827,7 @@ $("tosStart").addEventListener("click", () => {
   try { localStorage.setItem(TOS_KEY, "1"); } catch {}
   closeModal("tosModal");
   checkBridge();
+  if (pendingImport) { const p = pendingImport; pendingImport = null; importPayload(p); }
 });
 // ToS tidak bisa ditutup dengan Esc / klik latar; fokus dijaga di dalam modal
 $("tosModal").addEventListener("keydown", (e) => {
@@ -969,6 +972,16 @@ $("bmOpenIg").addEventListener("click", () => {
   const need = MutualMatcher.REQUIRED[state.mode];
   const job = { v: 1, u: names, k: need.length === 2 ? "both" : need[0], m: effectiveLimit(), mode: state.mode, o: location.origin, auto: true };
   const code = b64url(job);
+  // Android: link instagram.com dari situs lain dilempar ke aplikasi Instagram.
+  // Alamat yang DIKETIK sendiri tetap terbuka di Chrome, jadi minta pengguna mengetiknya.
+  if (/Android/i.test(navigator.userAgent)) {
+    copyText(names.join(", "));
+    err.style.color = "";
+    err.textContent = t("bmAndroid", { u: names.map((n) => "@" + n).join(", ") });
+    err.classList.remove("hidden");
+    return;
+  }
+  err.style.color = "var(--red)";
   window.open(`${IG_ORIGIN}/#mutul=${code}`, "mutul:" + code);
 });
 
@@ -984,9 +997,12 @@ function cleanImportUser(u) {
 const IMPORT_ERR = { PRIVATE_ACCOUNT: "private", NOT_FOUND: "not_found", RATE_LIMITED: "rate_limited", CHECKPOINT: "checkpoint", NOT_LOGGED_IN: "not_logged_in" };
 
 /** Terima data dari bookmarklet: validasi, simpan ke cache, lalu hitung irisan. */
+let pendingImport = null;
 async function importPayload(p) {
   if (!p || p.type !== "MUTUL_IMPORT" || p.v !== 1 || !Array.isArray(p.names) || !p.accounts) return false;
   if (state.loading) return false;
+  // data datang sebelum syarat disetujui: simpan, lanjutkan setelah "Mulai"
+  if (!tosAccepted()) { pendingImport = p; showTos(); return true; }
   const names = p.names.map((s) => String(s).toLowerCase()).filter((s) => USER_RE.test(s)).slice(0, MAX_ACC);
   if (names.length < MIN_ACC) return false;
   const kinds = (Array.isArray(p.kinds) ? p.kinds : []).filter((k) => k === "following" || k === "followers");

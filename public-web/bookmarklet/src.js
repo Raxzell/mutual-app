@@ -163,7 +163,31 @@
         }
       } catch (e) { if (e.code === "RATE_LIMITED" || e.code === "CHECKPOINT" || e.code === "NOT_LOGGED_IN") throw e; }
     }
+    // Cadangan terakhir: baca halaman profil (HTML) dan cari ID milik username ini.
+    // Status private tidak bisa dipercaya dari HTML, jadi dibiarkan "tidak diketahui" (null).
+    var id = await idFromHtml(name);
+    if (id) return { id: id, is_private: null, followed: false };
     throw fail("NOT_FOUND");
+  }
+  async function idFromHtml(name) {
+    try {
+      var res = await fetch("/" + encodeURIComponent(name) + "/", { credentials: "include" });
+      if (!res.ok) return null;
+      var html = await res.text();
+      var esc = name.replace(/\./g, "\\.");
+      var pats = [
+        /"profilePage_(\d+)"/,
+        /"profile_id":"(\d+)"/,
+        new RegExp('"(?:id|pk)":"(\\d+)"[^{}]{0,300}?"username":"' + esc + '"'),
+        new RegExp('"username":"' + esc + '"[^{}]{0,300}?"(?:id|pk)":"(\\d+)"'),
+      ];
+      for (var i = 0; i < pats.length; i++) {
+        // semua pola terikat ke pemilik profil, bukan akun yang sedang login ("user_id" sengaja tidak dipakai)
+        var m = html.match(pats[i]);
+        if (m && m[1]) return m[1];
+      }
+    } catch (e) {}
+    return null;
   }
   async function pull(name, id, k, max, onPage) {
     var out = {}, size = 0, maxId = "";
@@ -257,7 +281,8 @@
             rec[k] = r.users;
             if (r.truncated) rec.truncated.push(k);
           } catch (e) {
-            if (p.is_private && !p.followed && (e.code === "NOT_LOGGED_IN" || e.code === "UNKNOWN" || e.code === "NOT_FOUND")) throw fail("PRIVATE_ACCOUNT");
+            // is_private null = tidak diketahui (ID dari HTML): gagal baca daftar dianggap private
+            if (p.is_private !== false && !p.followed && (e.code === "NOT_LOGGED_IN" || e.code === "UNKNOWN" || e.code === "NOT_FOUND")) throw fail("PRIVATE_ACCOUNT");
             throw e;
           }
           step++;
